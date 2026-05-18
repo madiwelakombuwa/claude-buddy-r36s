@@ -1,0 +1,31 @@
+# Logs
+*.log
+*.log.1
+*.stdout
+*.stderr
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Secrets — sanity guard against accidental commits
+**/credentials*.json
+**/token*.json
+.env
+.env.local
+
+# Local config (people often edit Remote.sh in place with their own IP)
+r36s/Claude Buddy Remote.local.sh

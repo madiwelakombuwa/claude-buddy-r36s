@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTD/PropertyList-1.0.dtd">
+<!--
+    Template for mac_typer.py.
+
+    REQUIRED: System Settings -> Privacy & Security -> Accessibility -> enable:
+      * /usr/bin/python3
+      * /usr/bin/osascript
+    Without those, keystroke injection will fail with error 1002.
+
+    Before installing:
+      1. Replace <YOUR_HOME_DIR> with your actual $HOME path.
+      2. Copy to ~/Library/LaunchAgents/ and run:
+            launchctl load ~/Library/LaunchAgents/com.example.mactyper.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.example.mactyper</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string><YOUR_HOME_DIR>/claude-buddy-r36s/mac/mac_typer.py</string>
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string><YOUR_HOME_DIR>/claude-buddy-r36s/mac/mac_typer.stdout</string>
+
+    <key>StandardErrorPath</key>
+    <string><YOUR_HOME_DIR>/claude-buddy-r36s/mac/mac_typer.stderr</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>TYPER_LISTEN_HOST</key>
+        <string>0.0.0.0</string>
+        <key>TYPER_LISTEN_PORT</key>
+        <string>8868</string>
+        <key>TYPER_LOG</key>
+        <string>/tmp/mac_typer.log</string>
+    </dict>
+</dict>
+</plist>

@@ -1,0 +1,14 @@
+continue
+yes
+no
+go ahead
+skip this
+looks good
+try again
+explain more
+show me the diff
+run git status
+nevermind, stop
+what's next?
+commit and push
+let me think

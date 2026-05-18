@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTD/PropertyList-1.0.dtd">
+<!--
+    Template for buddy_relay.py.
+
+    Before installing:
+      1. Replace ALL instances of <YOUR_HOME_DIR> with your actual $HOME path
+         (e.g. /Users/yourname). The plist parser does NOT expand env vars.
+      2. Replace com.example with your own reverse-DNS prefix (optional).
+      3. Copy to ~/Library/LaunchAgents/ and run:
+            launchctl load ~/Library/LaunchAgents/com.example.buddyrelay.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.example.buddyrelay</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string><YOUR_HOME_DIR>/claude-buddy-r36s/mac/buddy_relay.py</string>
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string><YOUR_HOME_DIR>/claude-buddy-r36s/mac/buddy_relay.stdout</string>
+
+    <key>StandardErrorPath</key>
+    <string><YOUR_HOME_DIR>/claude-buddy-r36s/mac/buddy_relay.stderr</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <!-- The S3 dongle exposes itself as USB-Ethernet at 192.168.0.1.
+             The relay listens on 8867 for incoming Tailscale connections. -->
+        <key>RELAY_S3_HOST</key>
+        <string>192.168.0.1</string>
+        <key>RELAY_S3_PORT</key>
+        <string>8767</string>
+        <key>RELAY_LISTEN_PORT</key>
+        <string>8867</string>
+        <!-- The relay tries to read /dev/input/event2 on Linux for "press X
+             to exit"; on macOS that path doesn't exist so we point it at
+             /dev/null. -->
+        <key>CUR_TTY</key>
+        <string>/dev/null</string>
+        <key>EV_DEV</key>
+        <string>/dev/null</string>
+    </dict>
+</dict>
+</plist>
